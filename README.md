@@ -69,7 +69,7 @@ photos and printed text fields. It holds template geometry only: no fraud or gen
 }
 ```
 
-![MAURITIUS/ID field boxes](assets/type_fields_mauritius.png)
+![MAURITIUS/ID field boxes](type_fields_mauritius.png.webp)
 
 **One entry per group.** Documents of a group are rendered on a fixed template, so they share its pixel size
 (MAURITIUS/ID is 1585×1000). The group is therefore identified from the image size alone
