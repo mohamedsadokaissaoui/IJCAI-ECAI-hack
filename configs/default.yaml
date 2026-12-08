@@ -1,0 +1,66 @@
+# Paths and column names: adjust to the files you downloaded.
+data:
+  labels_csv: data/freuid/train_labels.csv
+  image_dir: data/freuid/train
+  test_dir: data/freuid/test
+  id_col: id          # column with the image id / file name
+  label_col: label    # 1 = fraud, 0 = bona fide
+  type_col: doc_type  # document type (used for stratification and leave-one-type-out)
+  ext: ""             # e.g. ".jpg" if ids have no extension
+  extra: []           # optional external data with the same columns, e.g.
+  #  - {csv: data/idnet/index.csv, image_dir: data/idnet, source: idnet}
+
+submission:
+  id_col: id
+  score_col: score
+
+annotations: annotations/type_fields.json
+templates_npz: runs/templates.npz   # built by scripts/build_templates.py
+input_size: [448, 728]              # H, W (multiples of 14 for DINOv2)
+
+cv:
+  scheme: stratified        # or leave_one_type_out
+  n_folds: 5
+  seed: 42
+
+attacks:
+  p_attack: 0.5
+  families: {portrait_swap: 0.3, text_edit: 0.25, erase_retype: 0.25, print_capture: 0.2}
+  exclude: []               # e.g. ["portrait_swap/poisson"] to hold a generator out
+
+views:
+  global:
+    backbone: vit_large_patch14_reg4_dinov2.lvd142m
+    lora_rank: 16
+    lora_alpha: 32
+  forensic:
+    backbone: efficientnet_b0
+  region:
+    backbone: convnext_nano
+    crop: [224, 224]
+  diff:
+    backbone: resnet34
+
+train:
+  epochs: 6
+  batch_size: 8
+  lr: 2.0e-4
+  weight_decay: 0.05
+  workers: 8
+  amp: true
+  focal_gamma: 2.0
+  w_rank: 0.5               # low-FPR ranking loss weight
+  w_patch: 0.3              # patch / region localisation loss weight
+  max_fpr: 0.01
+
+infer:
+  tta_scales: [0.9, 1.0, 1.1]
+  batch_size: 16
+  vlm:
+    enabled: false
+    band: [0.4, 0.6]        # fused-score quantile band sent to the judge
+    weight: 0.3
+
+vlm:
+  model_id: Qwen/Qwen3-VL-4B-Instruct
+  adapter: runs/vlm_judge   # LoRA adapter from scripts/train_vlm_judge.py

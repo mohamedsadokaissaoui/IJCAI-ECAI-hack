@@ -1,0 +1,20 @@
+{
+  "_about": "Template-level geometry used to place synthetic attacks and to crop regions. One entry per document group. Boxes are [x1, y1, x2, y2] in pixels of the group's native template size. No fraud/genuine information is stored here.",
+  "_kinds": {
+    "face": "portrait or ghost portrait",
+    "text": "printed personal-data field (name, date, number, ...)"
+  },
+  "groups": {
+    "MAURITIUS/ID": {
+      "size": [1585, 1000],
+      "measured_from": "one representative genuine image, card corners at (16, 16) and (1600, 1015) in the 1617x1032 export",
+      "fields": [
+        {"name": "portrait",       "kind": "face", "box": [74, 243, 529, 851]},
+        {"name": "ghost_portrait", "kind": "face", "box": [1158, 653, 1284, 805]},
+        {"name": "names",          "kind": "text", "box": [579, 181, 1000, 541]},
+        {"name": "sex_dob",        "kind": "text", "box": [578, 582, 1112, 747]},
+        {"name": "id_number",      "kind": "text", "box": [73, 858, 630, 980]}
+      ]
+    }
+  }
+}
