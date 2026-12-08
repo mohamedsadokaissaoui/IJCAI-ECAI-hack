@@ -92,18 +92,6 @@ add the other groups of your data the same way.
 published metadata of any external dataset added under `data.extra`). Synthetic forgeries made by the attack factory
 are labelled fraud because the code created them; no label of a real image is created or changed.
 
-## Results
-
-Scores use the competition metric as re-implemented in `src/freuid/metric.py` (harmonic mean of AuDET and
-APCER@1%BPCER, lower is better). `python -m freuid.stack` writes these tables to `runs/results.md`.
-
-| Model | CV score | AuDET | APCER@1%BPCER | Leave-one-type-out | Private LB |
-|---|---|---|---|---|---|
-| A · global | | | | | |
-| A + B forensic | | | | | |
-| A + B + C region experts | | | | | |
-| A + B + C + D template diff | | | | | |
-| + VLM judge | | | | | |
 
 ## Quickstart
 
